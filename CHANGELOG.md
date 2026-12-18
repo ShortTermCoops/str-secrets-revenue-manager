@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.2.1
+
+- **Two accounts of one PMS can sit side by side.** `RM_SERVER_<PROVIDER>` names the
+  ~/.claude.json server entry the runner and writer read, e.g. `RM_SERVER_HOSPITABLE=hospitable-stc`.
+  Live 2026-12-17: with `hospitable` and `hospitable-stc` both registered, the writer always read
+  `hospitable`, and every property on the second account came back HTTP 404. The picked server's
+  keys are applied last, so a bundle `.env` key for the other account no longer overrides them. An
+  unknown server name is refused. SKILL.md says a Hospitable 404 from the writer means the wrong account.
+
 ## 5.2.0
 
 Updates install themselves, in plain English.

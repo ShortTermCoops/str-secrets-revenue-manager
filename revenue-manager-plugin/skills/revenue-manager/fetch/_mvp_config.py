@@ -138,8 +138,17 @@ class Connections:
             except (ValueError, OSError):
                 raise CannotAnalyze("Local MCP connection configuration is unreadable") from None
         roots = bundle_roots(self.servers)
+        chosen = {}  # keys of a server picked by RM_SERVER_<PROVIDER>; applied last, so they win
         for provider in PROVIDERS:
-            server = self.servers.get(provider, {})
+            # Several accounts of one provider can be registered side by side (live
+            # 2026-12-17: "hospitable" and "hospitable-stc"). RM_SERVER_<PROVIDER> names
+            # the ~/.claude.json server entry to read, e.g. RM_SERVER_HOSPITABLE=hospitable-stc.
+            name = os.environ.get(f"RM_SERVER_{provider.upper()}") or provider
+            if name not in self.servers and name != provider:
+                raise CannotAnalyze(f"RM_SERVER_{provider.upper()}={name}: no MCP server with that name in ~/.claude.json")
+            server = self.servers.get(name, {})
+            if name != provider:
+                chosen.update({k: v for k, v in server.get("env", {}).items() if k in KEYS})
             dirs = [*(r / "mcp-servers" / provider for r in roots), Path.home() / ".claude/mcp-servers" / provider]
             for value in [
                 server.get("cwd", ""),
@@ -163,6 +172,7 @@ class Connections:
         for path in env_files:
             self.values.update(load_env(Path(path).expanduser()))
         self.values.update({k: v for k, v in os.environ.items() if k in KEYS})
+        self.values.update(chosen)
         if not self.values.get("RANKBREEZE_SESSION"):
             for path in self.paths["rankbreeze"]:
                 p = path / "session.txt"

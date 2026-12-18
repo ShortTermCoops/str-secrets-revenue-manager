@@ -151,6 +151,8 @@ Any of the eight PMSs plus PriceLabs or Beyond runs through the runner in `fetch
 | Re-check a PMS that applies late | `fetch/apply_change.py verify --target <pms> --journal <journal file>` (read-only) |
 | Ranking and visibility | RankBreeze or IntelliHost, read-only. Setup maps them, the run reads them, nothing writes to them. |
 
+**Two accounts of one PMS registered side by side** (STC: `hospitable` and `hospitable-stc` in ~/.claude.json): set `RM_SERVER_HOSPITABLE=hospitable-stc` in front of every runner and writer command, `--settings` included on `apply` as well as `plan`. Without it the writer reads the `hospitable` entry and every STC property comes back "HTTP 404, no property with this id on this account". That 404 means wrong account, not a missing listing: set the variable and run again. Never copy a key out of ~/.claude.json to get around it. Same pattern for any provider: `RM_SERVER_<PROVIDER>=<server name>`.
+
 `<pms>` is `hospitable`, `guesty`, `ownerrez`, `hostaway`, `lodgify`, `uplisting`, `smoobu`, `hostfully`, or `auto` (the one connected). **Two PMS keys connected → `--pms` is required** on setup and on every run; `auto` refuses and says so. A run whose `--pms` differs from setup's is refused too.
 
 **Where the price lives** decides `--target`: PriceLabs manages the listing → `pricelabs` (the default); Beyond manages it → `beyond`; the PMS prices it itself → the PMS name. A PMS target on a listing PriceLabs or Beyond manages is refused, because the tool would overwrite the change on its next sync.
