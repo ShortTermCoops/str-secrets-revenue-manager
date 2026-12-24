@@ -424,7 +424,16 @@ Also: **far-out pricing +5–15% above base for dates 90+ days out** (early book
 | **30–60 days** | At base. Start watching closely. | If behind pace, begin small adjustments here. |
 | **14–30 days** | Evaluate carefully. Small drops if needed. | Decision window. Compare to comp availability. |
 | **7–14 days** | Enable last-minute discounts (10–20%). | Still open → better to fill at a discount than $0. |
-| **0–7 days** | Aggressive discounting if still open. | Drop minimums to 1 night. Accept 1-night stays. Fill at any reasonable rate. |
+| **0–7 days** | Aggressive discounting if still open. | Drop minimums to 1 night. Accept 1-night stays. Fill at any reasonable rate. STC: tonight is request-only (6.3b). |
+
+### 6.3b One day's notice, same-day by request only (STC rule)
+
+Joseph's rule, 2026-12-23, for every STC listing: advance notice is at least 1 day (24 hours), and same-day stays come in only as a request to book that we approve.
+
+- **Check it on Hospitable** when the Hospitable connector is in the session: `get-property-availability-settings`, `advance_notice` 24 or more and `allow_request_to_book` true. Below 24, or requests off, goes at the top of that property's block as a setting to fix in Hospitable (Availability > Booking rules). It is not a price finding. If the connector is not there, say the setting was not checked.
+- **Never recommend shorter notice or opening same-day instant booking** to fill a gap, lift visibility or catch up on pace.
+- **Tonight is request-only.** Don't read an unsold night for today as a price problem, and don't propose a price cut for today only. Last-minute pricing still applies from tomorrow on.
+- The runner and the writer do not read or change this setting.
 
 ### 6.4 The Pricing Decision Framework (5 ordered questions)
 
