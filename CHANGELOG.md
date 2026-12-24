@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.2.2
+
+- **STC rule: one day's notice on every listing.** Advance notice is at least 24 hours, and same-day
+  stays are by request only. The skill checks the setting, never recommends shortening it, and does
+  not treat an unsold tonight as a price problem (SKILL.md 6.3b).
+
 ## 5.2.1
 
 - **Two accounts of one PMS can sit side by side.** `RM_SERVER_<PROVIDER>` names the
